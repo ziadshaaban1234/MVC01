@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">ASP.NET Core MVC - Session 01</h1>
+    <p>Controllers, Actions, Middleware, Routing and Model Binding.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <h4>1. MVC</h4>
+        <ul>
+            <li><a asp-controller="Products" asp-action="Index">Products list</a></li>
+            <li><a asp-controller="Products" asp-action="Details" asp-route-id="2">Product details (id = 2)</a></li>
+            <li><a asp-controller="Products" asp-action="Create">Create a product</a></li>
+        </ul>
+
+        <h4>2. Actions and Action Results</h4>
+        <ul>
+            <li><a href="/results/view">ViewResult</a></li>
+            <li><a href="/results/partial">PartialViewResult</a></li>
+            <li><a href="/results/content">ContentResult</a></li>
+            <li><a href="/results/json">JsonResult</a></li>
+            <li><a href="/results/redirect-action">RedirectToAction</a></li>
+            <li><a href="/results/redirect-url">Redirect (any URL)</a></li>
+            <li><a href="/results/status/418">StatusCode(418)</a></li>
+            <li><a href="/results/product/1">IActionResult - 200 Ok</a></li>
+            <li><a href="/results/product/50">IActionResult - 404 NotFound</a></li>
+            <li><a href="/results/product/500">IActionResult - 400 BadRequest</a></li>
+            <li><a href="/results/file">FileResult</a></li>
+        </ul>
+    </div>
+
+    <div class="col-md-6">
+        <h4>3. Middleware</h4>
+        <ul>
+            <li><a href="/ping">/ping (Map + Run)</a></li>
+            <li>Request times are written to the console by RequestTimeMiddleware</li>
+        </ul>
+
+        <h4>4. Routing</h4>
+        <ul>
+            <li><a href="/Products/Details/2">Conventional: /Products/Details/2</a></li>
+            <li><a href="/shop/2">Specific route: /shop/2</a></li>
+            <li><a href="/shop/abc">Constraint fails: /shop/abc (404)</a></li>
+            <li><a href="/products/getpros">Attribute routing: /products/getpros</a></li>
+            <li><a href="/results/status/5000">Range constraint fails: /results/status/5000 (404)</a></li>
+        </ul>
+
+        <h4>5. Model Binding</h4>
+        <ul>
+            <li><a href="/binding/route/5">[FromRoute]</a></li>
+            <li><a href="/binding/query?name=Ali&age=20">[FromQuery]</a></li>
+            <li><a href="/binding/details/5?sort=name">Route + query together</a></li>
+            <li><a href="/binding/header">[FromHeader]</a></li>
+            <li><a href="/binding/numbers?ids=1&ids=2&ids=3">Collection</a></li>
+            <li><a href="/binding/age?age=abc">Failed conversion (ModelState)</a></li>
+            <li><a href="/binding/services">[FromServices]</a></li>
+            <li><a asp-controller="Products" asp-action="Create">[FromForm] - complex type (Create form)</a></li>
+            <li>[FromBody]: POST JSON to /binding/body</li>
+        </ul>
+    </div>
+</div>

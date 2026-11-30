@@ -1,0 +1,14 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "ViewResult";
+}
+
+<h1>ViewResult</h1>
+<p>This page was returned by <code>View(model)</code> and uses the shared layout.</p>
+
+<ul>
+    @foreach (var item in Model)
+    {
+        <li>@item.Name - @item.Price</li>
+    }
+</ul>
